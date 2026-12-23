@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 umask 077
-version=0.1.0
-sha=9d6c51eebf0375678c3e72de52be42fbd1d4396f7b6dfbb425485e6f525d46c3
+version=0.2.0
+sha=b68424b669706cd688550e077599a6307884e57000a2582c804664c6ab1d409c
 url="https://github.com/gmm-projects/gmm-installer/releases/download/$version/gmm.pyz"
 [[ $(uname -s) == Linux && $EUID == 0 ]] || { echo "Run on Linux via sudo bash" >&2; exit 1; }
 export PATH=/usr/sbin:/usr/bin:/sbin:/bin
@@ -19,7 +19,7 @@ trap 'rm -rf -- "$tmp"' EXIT
 curl --proto '=https' --proto-redir '=https' --retry 3 -fsSL "$url" -o "$tmp/gmm.pyz"
 echo "[3/4] Verifying SHA-256"
 printf '%s  %s\n' "$sha" "$tmp/gmm.pyz" | sha256sum -c -
-echo "[4/4] Installing read-only inventory CLI"
+echo "[4/4] Installing GMM CLI"
 install -d -m 755 /usr/local/lib/gmm /usr/local/bin
 install -m 644 "$tmp/gmm.pyz" /usr/local/lib/gmm/gmm.pyz
 printf '%s\n' '#!/bin/sh' 'exec /usr/bin/python3 -IB /usr/local/lib/gmm/gmm.pyz "$@"' > "$tmp/gmm"
