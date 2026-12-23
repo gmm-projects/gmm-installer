@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 umask 077
-version=0.3.1
-sha=92a2dfcb7496b51a8829486596f8da1c32515b32375c293df87ef5b43c5b48f9
+version=0.4.0
+sha=98b2bb8bcfb612f30e529a765b93c698010ae5fd67c3b28bdea00e87c7aa646e
 url="https://github.com/gmm-projects/gmm-installer/releases/download/$version/gmm.pyz"
 [[ $(uname -s) == Linux && $EUID == 0 ]] || { echo "Run on Linux via sudo bash" >&2; exit 1; }
 export PATH=/usr/sbin:/usr/bin:/sbin:/bin
@@ -25,4 +25,4 @@ install -m 644 "$tmp/gmm.pyz" /usr/local/lib/gmm/gmm.pyz
 printf '%s\n' '#!/bin/sh' 'exec /usr/bin/python3 -IB /usr/local/lib/gmm/gmm.pyz "$@"' > "$tmp/gmm"
 install -m 755 "$tmp/gmm" /usr/local/bin/gmm
 /usr/local/bin/gmm --version
-echo "Run gmm to open the menu. No services started."
+echo "Run sudo gmm and press Enter for the migration wizard. No services started."
