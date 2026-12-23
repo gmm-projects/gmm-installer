@@ -2,8 +2,8 @@
 set -euo pipefail
 umask 077
 export PATH=/usr/sbin:/usr/bin:/sbin:/bin
-version=0.5.0
-sha=fbb05f49076c25979e731659ad039e66537f276bef6d24ce16b11b54172401f0
+version=0.6.0
+sha=67ea44b2c16571f90f6f0dad6a95027766ebd920ff5fb1fc1e484bc2011db41b
 url="https://github.com/gmm-projects/gmm-installer/releases/download/$version/gmm"
 [[ $(uname -s) == Linux && $(uname -m) == x86_64 && $EUID == 0 ]] || { echo "Ubuntu x86_64: run via sudo bash" >&2; exit 1; }
 if systemctl is-active --quiet gmm-install.service; then
