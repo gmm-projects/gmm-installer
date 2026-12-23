@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 umask 077
-version=0.3.0
-sha=e8de7c2b489a53c6f2f4f73e243fffcc20580c76a114301c3134020dada1f1ec
+version=0.3.1
+sha=92a2dfcb7496b51a8829486596f8da1c32515b32375c293df87ef5b43c5b48f9
 url="https://github.com/gmm-projects/gmm-installer/releases/download/$version/gmm.pyz"
 [[ $(uname -s) == Linux && $EUID == 0 ]] || { echo "Run on Linux via sudo bash" >&2; exit 1; }
 export PATH=/usr/sbin:/usr/bin:/sbin:/bin
